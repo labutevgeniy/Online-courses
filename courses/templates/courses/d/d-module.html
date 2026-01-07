@@ -1,0 +1,25 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Модули{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Модули</h1>
+        <ul>
+            <a href="{% url 'cr-module' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Добавить модуль</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-module' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать модуль</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-module' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить модуль</button></li></a>
+        </ul>
+            {% for el in module %}
+            <h2>{{ el.title }}</h2>
+            <h4>{{ el.description }}</h4>
+            <h4>{{ el.course }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}

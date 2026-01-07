@@ -1,0 +1,17 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Создание курсов{% endblock %}
+
+{% block content %}
+<div class="features">
+    <form action="{% url 'cr-course' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit">Добавить</button>
+    </form>
+</div>
+
+{% endblock %}

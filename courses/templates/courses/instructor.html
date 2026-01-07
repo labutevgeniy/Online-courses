@@ -1,0 +1,25 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Преподаватели{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Преподаватели</h1>
+        <ul>
+            <a href="{% url 'cr-instructor' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Новый преподаватель</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-instructor' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать преподавателя</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-instructor' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить преподавателя</button></li></a>
+        </ul>
+            {% for el in instructor %}
+            <h2>{{ el.name }}</h2>
+            <h4>{{ el.phone }}</h4>
+            <h4>{{ el.instructor_courses }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Запись{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Страница записи на курсы</h1>
+        <ul>
+            <a href="{% url 'cr-enrollment' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Записаться на курс</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-enrollment' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать запись</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-enrollment' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить запись</button></li></a>
+        </ul>
+           {% for el in enrollment %}
+            <h2>{{ el.user }}</h2>
+            <h4>{{ el.course }}</h4>
+            <h4>{{ el.erollment_date }}</h4>
+            <h4>{{ el.status }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}

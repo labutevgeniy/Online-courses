@@ -1,0 +1,26 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Прогресс{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Прогресс пользователей</h1>
+        <ul>
+            <a href="{% url 'cr-userprogress' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Добавить прогресс</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-userprogress' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать прогресс</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-userprogress' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить прогресс</button></li></a>
+        </ul>
+            {% for el in userprogress %}
+            <h2>{{ el.user }}</h2>
+            <h4>{{ el.module }}</h4>
+            <h4>{{ el.progress }}</h4>
+            <h4>{{ el.last_updated }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}

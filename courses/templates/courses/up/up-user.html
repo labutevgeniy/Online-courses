@@ -1,0 +1,19 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Пользователи</h1>
+        <ul>
+            <a href="{% url 'cr-user' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Добавить пользователя</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-user' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать пользователя</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-user' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить пользователя</button></li></a>
+        </ul>
+
+    </div>
+{% endblock %}

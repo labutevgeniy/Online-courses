@@ -1,0 +1,26 @@
+{% extends 'courses/base.html' %}
+
+
+
+{% block title %}Материал{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Материал</h1>
+        <ul>
+            <a href="{% url 'cr-material' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Добавить материал</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-material' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать материал</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-material' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить материал</button></li></a>
+        </ul>
+            {% for el in material %}
+            <h2>{{ el.title }}</h2>
+            <h4>{{ el.type }}</h4>
+            <h4>{{ el.content }}</h4>
+            <h4>{{ el.module }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}

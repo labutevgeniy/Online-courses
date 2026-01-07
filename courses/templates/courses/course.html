@@ -1,0 +1,25 @@
+{% extends 'courses/base.html' %}
+
+{% block title %}Курсы{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Страница курсов</h1>
+        <ul>
+            <a href="{% url 'cr-course' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Добавить курсы</button></li></a>
+            <pre></pre>
+            <a href="{% url 'up-course' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Редактировать курсы</button></li></a>
+            <pre></pre>
+            <a href="{% url 'd-course' %}"><li><button class ="btn btn-info"><i class="fas fa-plus-circle"></i>Удалить курсы</button></li></a>
+        </ul>
+            {% for el in course %}
+            <h2>{{ el.title }}</h2>
+            <h4>{{ el.description }}</h4>
+            <h4>{{ el.start_date }}</h4>
+            <h4>{{ el.end_date }}</h4>
+            <h4>{{ el.instructor_course }}</h4>
+            <pre></pre>
+            <pre></pre>
+        {% endfor %}
+    </div>
+{% endblock %}
